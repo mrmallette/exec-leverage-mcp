@@ -14,11 +14,11 @@ This repository holds documentation only. The server is hosted by Exec Leverage;
 | Transport | Streamable HTTP |
 | Auth | OAuth 2.1: authorization code with PKCE (S256) and dynamic client registration |
 | Scopes | `plan:read` `plan:write` `financials:read` `financials:write` |
-| Account | An Exec Leverage advisor account, or an owner account invited by an advisor |
+| Account | A paid Exec Leverage advisor account, or an owner account invited by an advisor |
 
 Your assistant discovers the sign in by itself from the server's OAuth metadata. You sign in to Exec Leverage once in the browser window it opens and approve the access. There is no client id to register and no secret to copy.
 
-Full walkthroughs for each assistant: https://execleverage.com/connect-ai
+What the connection can do: https://execleverage.com/connect-ai
 
 ### VS Code with GitHub Copilot
 
@@ -71,8 +71,6 @@ Any client that speaks Streamable HTTP and the MCP authorization spec can connec
 }
 ```
 
-Clients that cannot run an OAuth sign in can send a fixed header instead: `Authorization: Bearer <your key>`, with a personal key an advisor creates on the Connect page of the Exec Leverage app. Treat that key like a password.
-
 ## What you can ask
 
 - "List my clients and tell me which ones I have not met in a month."
@@ -117,7 +115,10 @@ Client names above are examples.
 
 **Your firm**
 - `firm_setup`, `firm_profile`, `firm_brand`, `firm_documents`, `firm_host`, `firm_email_domain`, `firm_white_label`, `cim_link`
+- `firm_valuation_link`: your free valuation link, website button and email signature
+- `friends_family_link`: your friends and family referral link
 - `help_guide`: how any part of Exec Leverage works, and best practice
+- `flag_issue`: leaves a note for the support team when two records disagree; changes nothing on file
 
 The server also ships ready prompts: `my-week`, `client-brief`, `after-the-call`, `valuation-cover-email`, `prospect-outreach`, `cut-costs-client` and `set-up-my-firm`.
 
@@ -129,6 +130,7 @@ An owner invited by their advisor can connect the same URL. Their assistant then
 
 - Every call runs as the person who signed in, and sees only the clients that person can open in the app.
 - The firm setup tools show what would change first and wait for your confirmation.
+- What a tool returns is shared with the assistant you connected, under that provider's own terms.
 - Nothing is sent to a client, an owner or a prospect by the server. Emails come back as drafts for you to send from your own mail.
 
 Privacy policy: https://execleverage.com/privacy
@@ -136,7 +138,7 @@ Terms of service: https://execleverage.com/terms
 
 ## Support
 
-- Setup help: https://execleverage.com/connect-ai
+- About the connection: https://execleverage.com/connect-ai
 - Book a call: https://execleverage.com/book-a-call
 
 ## License
