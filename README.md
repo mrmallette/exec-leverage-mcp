@@ -131,7 +131,7 @@ An owner invited by their advisor can connect the same URL. Their assistant then
 - Every call runs as the person who signed in, and sees only the clients that person can open in the app.
 - The firm setup tools show what would change first and wait for your confirmation.
 - What a tool returns is shared with the assistant you connected, under that provider's own terms.
-- Nothing is sent to a client, an owner or a prospect by the server. Emails come back as drafts for you to send from your own mail.
+- Emails to clients and prospects come back as drafts for you to send from your own mail. The one invite the server can send, your friends and family link, goes only after you confirm.
 
 Privacy policy: https://execleverage.com/privacy
 Terms of service: https://execleverage.com/terms
